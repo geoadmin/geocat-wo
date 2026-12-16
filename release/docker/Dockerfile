@@ -27,6 +27,7 @@ RUN apt-get -y update && \
     chown -R jetty:jetty /opt/geonetwork
 
 USER jetty
+ENV PATH="/python_venv/bin:${PATH}"
 ENV GN_VERSION=4.4.13-0
 
 COPY geonetwork-${GN_VERSION}-swiss-custom.zip /opt/geonetwork/geonetwork-${GN_VERSION}-swiss-custom.zip
